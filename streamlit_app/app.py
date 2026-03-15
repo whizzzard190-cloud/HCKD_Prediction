@@ -3,7 +3,7 @@ sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 
 import streamlit as st
 import pandas as pd
-from inference.tabular.predict import predict
+from inference.tabular.predict import predict, predict_mi_complication
 from utils.nlp import parse_medical_report
 
 
@@ -174,7 +174,6 @@ elif st.session_state.step == 3:
         st.write("Predicted Class:", pred_class)
         st.info(f"Model Confidence: {round(confidence*100,2)}%")
 
-
         chart_data = pd.DataFrame({
             "Metric": ["Confidence"],
             "Value": [confidence]
@@ -192,6 +191,19 @@ elif st.session_state.step == 3:
             ## SEVERITY LEVEL: **{label}**
             """
         )
+
+
+        # ================= HEART ATTACK COMPLICATION =================
+
+        if st.session_state.disease == "heart":
+
+            complication = predict_mi_complication(final_input)
+
+            st.markdown("---")
+
+            st.subheader("Post-Heart-Attack Complication")
+
+            st.error(f"Predicted Complication: {complication}")
 
 
         # ================= PRECAUTIONS =================
